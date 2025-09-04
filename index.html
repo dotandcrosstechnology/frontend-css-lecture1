@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Introduction & Selectors - Week 2 Lecture 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInDown 1s ease-out;
+        }
+
+        .week-info {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .instructor-info {
+            font-size: 1rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .company-logo {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        .section {
+            margin: 4rem 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Code Examples */
+        .code-container {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 10px 10px 0 0;
+            font-size: 0.9rem;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27ca3f; }
+
+        pre {
+            color: #f8f8f2;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        .css-property { color: #66d9ef; }
+        .css-value { color: #a6e22e; }
+        .css-selector { color: #f92672; }
+        .css-comment { color: #75715e; }
+
+        /* Interactive Elements */
+        .demo-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .demo-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(240, 147, 251, 0.4);
+        }
+
+        /* Specificity Visual */
+        .specificity-demo {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .specificity-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .specificity-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .spec-element { background: #3498db; }
+        .spec-class { background: #e74c3c; }
+        .spec-id { background: #2ecc71; }
+        .spec-inline { background: #f39c12; }
+
+        /* Tasks Section */
+        .task-list {
+            list-style: none;
+            counter-reset: task-counter;
+        }
+
+        .task-list li {
+            counter-increment: task-counter;
+            background: white;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            padding-left: 4rem;
+            transition: all 0.3s ease;
+        }
+
+        .task-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .task-list li::before {
+            content: counter(task-counter);
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specificity-demo {
+                flex-direction: column;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>CSS Introduction & Selectors</h1>
+            <div class="week-info">Week 2 - CSS Lecture 1</div>
+            <div class="instructor-info">Instructor: Anas Yousaf</div>
+            <div class="company-logo">Dot and Cross Technology</div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#syntax">CSS Syntax</a>
+            <a href="#methods">CSS Methods</a>
+            <a href="#selectors">Selectors</a>
+            <a href="#specificity">Specificity</a>
+            <a href="#practice">Practice</a>
+            <a href="#tasks">Home Tasks</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="syntax" class="section scroll-animate">
+            <h2 class="section-title">CSS Syntax & Structure</h2>
+            <div class="card">
+                <h3>CSS Syntax Overview</h3>
+                <p>CSS (Cascading Style Sheets) follows a simple syntax pattern consisting of selectors, properties, and values.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        CSS Syntax Structure
+                    </div>
+                    <pre><span class="css-selector">selector</span> {
+    <span class="css-property">property</span>: <span class="css-value">value</span>;
+    <span class="css-property">property</span>: <span class="css-value">value</span>;
+}
+
+<span class="css-comment">/* Example */</span>
+<span class="css-selector">h1</span> {
+    <span class="css-property">color</span>: <span class="css-value">blue</span>;
+    <span class="css-property">font-size</span>: <span class="css-value">24px</span>;
+    <span class="css-property">text-align</span>: <span class="css-value">center</span>;
+}</pre>
+                </div>
+
+                <div class="demo-box" onclick="this.style.background = this.style.background.includes('purple') ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+                    Click me to see CSS in action!
+                </div>
+            </div>
+        </section>
+
+        <section id="methods" class="section scroll-animate">
+            <h2 class="section-title">CSS Implementation Methods</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🔗 Inline CSS</h3>
+                    <p>CSS applied directly to HTML elements using the style attribute.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            Inline CSS Example
+                        </div>
+                        <pre>&lt;<span class="css-selector">h1</span> <span class="css-property">style</span>=<span class="css-value">"color: red; font-size: 30px;"</span>&gt;
+    Hello World
+&lt;/<span class="css-selector">h1</span>&gt;</pre>
+                    </div>
+                    <p><strong>Pros:</strong> Quick, specific targeting</p>
+                    <p><strong>Cons:</strong> Not reusable, hard to maintain</p>
+                </div>
+
+                <div class="card">
+                    <h3>📄 Internal CSS</h3>
+                    <p>CSS written within &lt;style&gt; tags in the HTML document's &lt;head&gt; section.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            Internal CSS Example
+                        </div>
+                        <pre>&lt;<span class="css-selector">head</span>&gt;
+    &lt;<span class="css-selector">style</span>&gt;
+        <span class="css-selector">h1</span> {
+            <span class="css-property">color</span>: <span class="css-value">blue</span>;
+            <span class="css-property">text-align</span>: <span class="css-value">center</span>;
+        }
+    &lt;/<span class="css-selector">style</span>&gt;
+&lt;/<span class="css-selector">head</span>&gt;</pre>
+                    </div>
+                    <p><strong>Pros:</strong> Affects entire page, organized</p>
+                    <p><strong>Cons:</strong> Not reusable across pages</p>
+                </div>
+
+                <div class="card">
+                    <h3>📁 External CSS</h3>
+                    <p>CSS written in separate .css files and linked to HTML documents.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            External CSS Link
+                        </div>
+                        <pre>&lt;<span class="css-selector">head</span>&gt;
+    &lt;<span class="css-selector">link</span> <span class="css-property">rel</span>=<span class="css-value">"stylesheet"</span> <span class="css-property">href</span>=<span class="css-value">"styles.css"</span>&gt;
+&lt;/<span class="css-selector">head</span>&gt;
+
+<span class="css-comment">/* In styles.css file */</span>
+<span class="css-selector">body</span> {
+    <span class="css-property">font-family</span>: <span class="css-value">Arial, sans-serif</span>;
+    <span class="css-property">margin</span>: <span class="css-value">0</span>;
+}</pre>
+                    </div>
+                    <p><strong>Pros:</strong> Reusable, maintainable, caching</p>
+                    <p><strong>Cons:</strong> Extra HTTP request</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="selectors" class="section scroll-animate">
+            <h2 class="section-title">CSS Selectors</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🏷️ Element Selector</h3>
+                    <p>Targets all elements of a specific HTML tag type.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            Element Selector
+                        </div>
+                        <pre><span class="css-selector">p</span> {
+    <span class="css-property">color</span>: <span class="css-value">#333</span>;
+    <span class="css-property">line-height</span>: <span class="css-value">1.6</span>;
+}
+
+<span class="css-selector">h2</span> {
+    <span class="css-property">font-size</span>: <span class="css-value">2em</span>;
+    <span class="css-property">margin-bottom</span>: <span class="css-value">1rem</span>;
+}</pre>
+                    </div>
+                    <p>Affects ALL paragraphs or headings on the page.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎨 Class Selector</h3>
+                    <p>Targets elements with a specific class attribute using a dot (.) prefix.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            Class Selector
+                        </div>
+                        <pre><span class="css-comment">/* CSS */</span>
+<span class="css-selector">.highlight</span> {
+    <span class="css-property">background-color</span>: <span class="css-value">yellow</span>;
+    <span class="css-property">padding</span>: <span class="css-value">5px</span>;
+}
+
+<span class="css-comment">/* HTML */</span>
+&lt;<span class="css-selector">p</span> <span class="css-property">class</span>=<span class="css-value">"highlight"</span>&gt;This is highlighted&lt;/<span class="css-selector">p</span>&gt;</pre>
+                    </div>
+                    <p>Reusable across multiple elements. Most commonly used selector.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🆔 ID Selector</h3>
+                    <p>Targets a unique element with a specific ID attribute using a hash (#) prefix.</p>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            ID Selector
+                        </div>
+                        <pre><span class="css-comment">/* CSS */</span>
+<span class="css-selector">#header</span> {
+    <span class="css-property">background-color</span>: <span class="css-value">#f0f0f0</span>;
+    <span class="css-property">padding</span>: <span class="css-value">20px</span>;
+}
+
+<span class="css-comment">/* HTML */</span>
+&lt;<span class="css-selector">div</span> <span class="css-property">id</span>=<span class="css-value">"header"</span>&gt;Main Header&lt;/<span class="css-selector">div</span>&gt;</pre>
+                    </div>
+                    <p>Should be unique per page. Use sparingly for specific elements.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="specificity" class="section scroll-animate">
+            <h2 class="section-title">CSS Specificity</h2>
+            <div class="card">
+                <h3>Understanding CSS Specificity</h3>
+                <p>When multiple CSS rules target the same element, specificity determines which rule takes precedence. Think of it as a scoring system:</p>
+                
+                <div class="specificity-demo">
+                    <div class="specificity-item spec-inline">
+                        <h4>Inline Styles</h4>
+                        <p>Score: 1000</p>
+                        <small>style="color: red;"</small>
+                    </div>
+                    <div class="specificity-item spec-id">
+                        <h4>IDs</h4>
+                        <p>Score: 100</p>
+                        <small>#header</small>
+                    </div>
+                    <div class="specificity-item spec-class">
+                        <h4>Classes</h4>
+                        <p>Score: 10</p>
+                        <small>.highlight</small>
+                    </div>
+                    <div class="specificity-item spec-element">
+                        <h4>Elements</h4>
+                        <p>Score: 1</p>
+                        <small>h1, p, div</small>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        Specificity Example
+                    </div>
+                    <pre><span class="css-comment">/* Element selector - Specificity: 1 */</span>
+<span class="css-selector">p</span> { <span class="css-property">color</span>: <span class="css-value">black</span>; }
+
+<span class="css-comment">/* Class selector - Specificity: 10 */</span>
+<span class="css-selector">.text</span> { <span class="css-property">color</span>: <span class="css-value">blue</span>; }
+
+<span class="css-comment">/* ID selector - Specificity: 100 */</span>
+<span class="css-selector">#main-text</span> { <span class="css-property">color</span>: <span class="css-value">red</span>; }
+
+<span class="css-comment">/* The element will be RED because ID has highest specificity */</span>
+&lt;<span class="css-selector">p</span> <span class="css-property">class</span>=<span class="css-value">"text"</span> <span class="css-property">id</span>=<span class="css-value">"main-text"</span>&gt;This text will be red&lt;/<span class="css-selector">p</span>&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice" class="section scroll-animate">
+            <h2 class="section-title">Class Practice Exercise</h2>
+            <div class="card">
+                <h3>🎯 Practice Task: Style an HTML Page</h3>
+                <p>Create an HTML page and style it using different selector types and CSS methods. Follow this step-by-step guide:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        Sample HTML Structure
+                    </div>
+                    <pre>&lt;!DOCTYPE html&gt;
+&lt;<span class="css-selector">html</span>&gt;
+&lt;<span class="css-selector">head</span>&gt;
+    &lt;<span class="css-selector">title</span>&gt;CSS Practice&lt;/<span class="css-selector">title</span>&gt;
+    &lt;<span class="css-selector">link</span> <span class="css-property">rel</span>=<span class="css-value">"stylesheet"</span> <span class="css-property">href</span>=<span class="css-value">"styles.css"</span>&gt;
+&lt;/<span class="css-selector">head</span>&gt;
+&lt;<span class="css-selector">body</span>&gt;
+    &lt;<span class="css-selector">header</span> <span class="css-property">id</span>=<span class="css-value">"main-header"</span>&gt;
+        &lt;<span class="css-selector">h1</span>&gt;Welcome to My Website&lt;/<span class="css-selector">h1</span>&gt;
+    &lt;/<span class="css-selector">header</span>&gt;
+    
+    &lt;<span class="css-selector">main</span>&gt;
+        &lt;<span class="css-selector">p</span> <span class="css-property">class</span>=<span class="css-value">"intro"</span>&gt;This is an introduction paragraph.&lt;/<span class="css-selector">p</span>&gt;
+        &lt;<span class="css-selector">p</span> <span class="css-property">class</span>=<span class="css-value">"highlight"</span>&gt;This paragraph is highlighted.&lt;/<span class="css-selector">p</span>&gt;
+        &lt;<span class="css-selector">p</span>&gt;This is a regular paragraph.&lt;/<span class="css-selector">p</span>&gt;
+    &lt;/<span class="css-selector">main</span>&gt;
+&lt;/<span class="css-selector">body</span>&gt;
+&lt;/<span class="css-selector">html</span>&gt;</pre>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        Corresponding CSS (styles.css)
+                    </div>
+                    <pre><span class="css-comment">/* Element Selectors */</span>
+<span class="css-selector">body</span> {
+    <span class="css-property">font-family</span>: <span class="css-value">Arial, sans-serif</span>;
+    <span class="css-property">margin</span>: <span class="css-value">0</span>;
+    <span class="css-property">padding</span>: <span class="css-value">20px</span>;
+}
+
+<span class="css-selector">h1</span> {
+    <span class="css-property">color</span>: <span class="css-value">#333</span>;
+    <span class="css-property">text-align</span>: <span class="css-value">center</span>;
+}
+
+<span class="css-comment">/* ID Selector */</span>
+<span class="css-selector">#main-header</span> {
+    <span class="css-property">background-color</span>: <span class="css-value">#f0f8ff</span>;
+    <span class="css-property">padding</span>: <span class="css-value">20px</span>;
+    <span class="css-property">border-radius</span>: <span class="css-value">10px</span>;
+    <span class="css-property">margin-bottom</span>: <span class="css-value">20px</span>;
+}
+
+<span class="css-comment">/* Class Selectors */</span>
+<span class="css-selector">.intro</span> {
+    <span class="css-property">font-size</span>: <span class="css-value">18px</span>;
+    <span class="css-property">font-weight</span>: <span class="css-value">bold</span>;
+    <span class="css-property">color</span>: <span class="css-value">#2c3e50</span>;
+}
+
+<span class="css-selector">.highlight</span> {
+    <span class="css-property">background-color</span>: <span class="css-value">yellow</span>;
+    <span class="css-property">padding</span>: <span class="css-value">10px</span>;
+    <span class="css-property">border-left</span>: <span class="css-value">4px solid #f39c12</span>;
+}</pre>
+                </div>
+
+                <p><strong>Practice Steps:</strong></p>
+                <ul class="task-list">
+                    <li>Create the HTML structure above</li>
+                    <li>Create an external CSS file named "styles.css"</li>
+                    <li>Apply the CSS styles using different selector types</li>
+                    <li>Experiment with adding inline styles to see specificity in action</li>
+                    <li>Add internal CSS in the &lt;head&gt; section to compare methods</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tasks" class="section scroll-animate">
+            <h2 class="section-title">Home Task Assignment</h2>
+            <div class="card">
+                <h3>🏠 Home Task: Style Your Previous HTML Projects</h3>
+                <p>Take your previously created HTML projects and enhance them with professional styling using external CSS.</p>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>📋 Task Requirements</h3>
+                        <ul class="task-list">
+                            <li>Create external CSS files for your existing HTML projects</li>
+                            <li>Use all three types of selectors (element, class, ID)</li>
+                            <li>Apply proper CSS structure and syntax</li>
+                            <li>Demonstrate understanding of CSS specificity</li>
+                            <li>Make your pages visually appealing and professional</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🎨 Styling Guidelines</h3>
+                        <ul class="task-list">
+                            <li>Choose a consistent color scheme (2-3 colors max)</li>
+                            <li>Use readable fonts and appropriate font sizes</li>
+                            <li>Add proper spacing and margins</li>
+                            <li>Style headings, paragraphs, and lists</li>
+                            <li>Add hover effects where appropriate</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        Example CSS Structure for Home Task
+                    </div>
+                    <pre><span class="css-comment">/* ===== RESET & BASE STYLES ===== */</span>
+<span class="css-selector">* </span>{
+    <span class="css-property">margin</span>: <span class="css-value">0</span>;
+    <span class="css-property">padding</span>: <span class="css-value">0</span>;
+    <span class="css-property">box-sizing</span>: <span class="css-value">border-box</span>;
+}
+
+<span class="css-selector">body</span> {
+    <span class="css-property">font-family</span>: <span class="css-value">'Arial', sans-serif</span>;
+    <span class="css-property">line-height</span>: <span class="css-value">1.6</span>;
+    <span class="css-property">color</span>: <span class="css-value">#333</span>;
+    <span class="css-property">background-color</span>: <span class="css-value">#f9f9f9</span>;
+}
+
+<span class="css-comment">/* ===== TYPOGRAPHY ===== */</span>
+<span class="css-selector">h1</span> {
+    <span class="css-property">font-size</span>: <span class="css-value">2.5rem</span>;
+    <span class="css-property">color</span>: <span class="css-value">#2c3e50</span>;
+    <span class="css-property">margin-bottom</span>: <span class="css-value">1rem</span>;
+}
+
+<span class="css-selector">h2</span> {
+    <span class="css-property">font-size</span>: <span class="css-value">2rem</span>;
+    <span class="css-property">color</span>: <span class="css-value">#34495e</span>;
+    <span class="css-property">margin-bottom</span>: <span class="css-value">0.8rem</span>;
+}
+
+<span class="css-selector">p</span> {
+    <span class="css-property">margin-bottom</span>: <span class="css-value">1rem</span>;
+    <span class="css-property">text-align</span>: <span class="css-value">justify</span>;
+}
+
+<span class="css-comment">/* ===== LAYOUT CLASSES ===== */</span>
+<span class="css-selector">.container</span> {
+    <span class="css-property">max-width</span>: <span class="css-value">800px</span>;
+    <span class="css-property">margin</span>: <span class="css-value">0 auto</span>;
+    <span class="css-property">padding</span>: <span class="css-value">20px</span>;
+}
+
+<span class="css-selector">.card</span> {
+    <span class="css-property">background</span>: <span class="css-value">white</span>;
+    <span class="css-property">padding</span>: <span class="css-value">20px</span>;
+    <span class="css-property">border-radius</span>: <span class="css-value">8px</span>;
+    <span class="css-property">box-shadow</span>: <span class="css-value">0 2px 10px rgba(0,0,0,0.1)</span>;
+    <span class="css-property">margin-bottom</span>: <span class="css-value">20px</span>;
+}
+
+<span class="css-comment">/* ===== SPECIFIC IDs ===== */</span>
+<span class="css-selector">#header</span> {
+    <span class="css-property">background</span>: <span class="css-value">linear-gradient(135deg, #667eea 0%, #764ba2 100%)</span>;
+    <span class="css-property">color</span>: <span class="css-value">white</span>;
+    <span class="css-property">text-align</span>: <span class="css-value">center</span>;
+    <span class="css-property">padding</span>: <span class="css-value">40px 20px</span>;
+}
+
+<span class="css-selector">#footer</span> {
+    <span class="css-property">background-color</span>: <span class="css-value">#2c3e50</span>;
+    <span class="css-property">color</span>: <span class="css-value">white</span>;
+    <span class="css-property">text-align</span>: <span class="css-value">center</span>;
+    <span class="css-property">padding</span>: <span class="css-value">20px</span>;
+    <span class="css-property">margin-top</span>: <span class="css-value">40px</span>;
+}</pre>
+                </div>
+
+                <div class="demo-box" onclick="this.innerHTML = this.innerHTML.includes('Complete') ? '✨ Click me to see task completion example!' : '✅ Task Complete! Well done on styling your projects!'">
+                    ✨ Click me to see task completion example!
+                </div>
+            </div>
+        </section>
+
+        <section class="section scroll-animate">
+            <h2 class="section-title">📚 Key Takeaways</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎯 CSS Fundamentals</h3>
+                    <ul>
+                        <li>CSS controls the visual presentation of HTML</li>
+                        <li>Syntax: selector { property: value; }</li>
+                        <li>Always end declarations with semicolons</li>
+                        <li>Use comments /* */ to document your code</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🔧 Implementation Methods</h3>
+                    <ul>
+                        <li><strong>External CSS:</strong> Best for production (recommended)</li>
+                        <li><strong>Internal CSS:</strong> Good for single-page styling</li>
+                        <li><strong>Inline CSS:</strong> Use sparingly for specific overrides</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🎪 Selector Priority</h3>
+                    <ul>
+                        <li><strong>Element selectors:</strong> General styling</li>
+                        <li><strong>Class selectors:</strong> Reusable components</li>
+                        <li><strong>ID selectors:</strong> Unique elements only</li>
+                        <li>Remember: ID > Class > Element specificity</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>💡 Best Practices</h3>
+                    <ul>
+                        <li>Use meaningful class and ID names</li>
+                        <li>Keep CSS organized with comments</li>
+                        <li>Prefer classes over IDs for styling</li>
+                        <li>Test your CSS in multiple browsers</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section scroll-animate">
+            <div class="card" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h3>🎓 Next Week Preview</h3>
+                <p>In our next CSS lecture, we'll dive deeper into:</p>
+                <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+                    <li>Advanced selectors (descendant, child, pseudo-classes)</li>
+                    <li>Box model and layout properties</li>
+                    <li>Typography and color theory</li>
+                    <li>Responsive design basics</li>
+                </ul>
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.3);">
+                    <p><strong>Remember:</strong> Practice makes perfect! Complete your home tasks and experiment with different styles.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Scroll Animation
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.scroll-animate');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('in-view');
+                }
+            });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Add some interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effect to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Add copy button functionality to code blocks
+            const codeContainers = document.querySelectorAll('.code-container');
+            codeContainers.forEach(container => {
+                const copyBtn = document.createElement('button');
+                copyBtn.innerHTML = '📋 Copy';
+                copyBtn.style.cssText = `
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: rgba(255,255,255,0.1);
+                    color: white;
+                    border: 1px solid rgba(255,255,255,0.3);
+                    padding: 5px 10px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    font-size: 12px;
+                    transition: all 0.3s ease;
+                `;
+                
+                copyBtn.addEventListener('click', function() {
+                    const code = container.querySelector('pre').textContent;
+                    navigator.clipboard.writeText(code).then(() => {
+                        this.innerHTML = '✅ Copied!';
+                        setTimeout(() => {
+                            this.innerHTML = '📋 Copy';
+                        }, 2000);
+                    });
+                });
+                
+                container.style.position = 'relative';
+                container.appendChild(copyBtn);
+            });
+        });
+    </script>
+</body>
+</html>
